@@ -82,6 +82,13 @@
   background-repeat: repeat-y;
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility fade-bottom {
   mask-image: linear-gradient(to bottom, black 60%, transparent);
 }

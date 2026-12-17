@@ -1,5 +1,5 @@
 import { motion, useInView } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from '../lib/hooks'
 import { CopyButton } from './ui'
 
@@ -19,7 +19,7 @@ const color: Record<NonNullable<Line['c']>, string> = {
  * Dark terminal that types the command, then streams the output line by line.
  * Re-runs whenever `command` changes; shows everything at once with reduced motion.
  */
-export function Terminal({ command, lines, title = 'zsh' }: { command: string; lines: Line[]; title?: string }) {
+export function Terminal({ command, lines, tabs }: { command: string; lines: Line[]; tabs?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.3 })
   const reduced = useReducedMotion()
@@ -65,14 +65,14 @@ export function Terminal({ command, lines, title = 'zsh' }: { command: string; l
 
   return (
     <div ref={ref} className="overflow-hidden rounded-2xl border border-black/80 bg-[#0d0d0c] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]">
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+      <div className="flex items-center gap-2 border-b border-white/10 py-2 pr-2 pl-4">
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="ml-2 font-mono text-[11px] text-white/40">{title}</span>
-        <CopyButton text={command} className="ml-auto !size-7 text-white/50 hover:!bg-white/10 hover:!text-white" />
+        <div className="ml-3 min-w-0 flex-1">{tabs}</div>
+        <CopyButton text={command} label="Copy command" className="!size-7 shrink-0 text-white/50 hover:!bg-white/10 hover:!text-white" />
       </div>
-      <div ref={bodyRef} className="h-[440px] overflow-auto p-4 font-mono text-[12px] leading-[1.7] text-white/85 [scrollbar-width:thin] sm:p-5">
+      <div ref={bodyRef} className="no-scrollbar h-[468px] overflow-x-auto overflow-y-hidden p-4 font-mono text-[12px] leading-[1.75] text-white/85 sm:p-5">
         <div className="whitespace-pre-wrap break-all">
           <span className="text-[#ff8a5c]">~/repo</span> <span className="text-white/40">$</span> {command.slice(0, typed)}
           {!done && <span className="ml-px inline-block h-[1.1em] w-[7px] translate-y-[3px] bg-white/80" style={{ animation: 'blink 1s steps(1) infinite' }} />}

@@ -9,7 +9,7 @@ import { GithubIcon, Logo } from './ui'
  * primary CTA. Motion writes these styles directly, so React never re-renders
  * per frame.
  */
-export function Navbar() {
+export function Navbar({ current }: { current?: string }) {
   const { scrollY } = useScroll()
   const shrink = useTransform(scrollY, [0, 220], [0, 1], { clamp: true })
   const maxWidth = useTransform(shrink, (s) => `calc(80rem - ${s * 22}rem)`)
@@ -35,7 +35,7 @@ export function Navbar() {
         style={{ maxWidth, background, boxShadow }}
         className="relative mx-auto flex h-12 items-center gap-4 rounded-full border border-rule pr-1.5 pl-4 backdrop-blur-md will-change-[max-width]"
       >
-        <a href="#top" className="flex shrink-0 items-center gap-2 text-[1.0625rem] font-bold tracking-[-0.04em]">
+        <a href="/" className="flex shrink-0 items-center gap-2 text-[1.0625rem] font-bold tracking-[-0.04em]">
           <Logo className="size-6 text-ink" />
           <span>
             agentguard<span className="text-accent">.</span>
@@ -47,10 +47,9 @@ export function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              {...('external' in item ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className="rounded-full px-3 py-1.5 text-[0.8125rem] text-ink-2 transition-colors duration-150 hover:bg-wash hover:text-ink"
+              aria-current={current === item.href ? 'page' : undefined}
+              className="rounded-full px-3 py-1.5 text-[0.8125rem] text-ink-2 transition-colors duration-150 hover:bg-wash hover:text-ink aria-[current=page]:bg-wash aria-[current=page]:text-ink"
             >
-              <span className="text-accent">/</span>
               {item.label}
             </a>
           ))}
@@ -79,7 +78,7 @@ export function Navbar() {
           >
             <div className="overflow-hidden">
               <a
-                href="#install"
+                href="/docs/#install"
                 tabIndex={compact ? 0 : -1}
                 className="press flex h-9 items-center gap-1.5 rounded-full bg-ink pr-3.5 pl-3 text-sm font-medium whitespace-nowrap text-white hover:bg-black"
               >
@@ -127,7 +126,6 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className="rounded-2xl px-4 py-3 text-[0.9375rem] text-ink-2 hover:bg-wash hover:text-ink"
                 >
-                  <span className="text-accent">/</span>
                   {item.label}
                 </a>
               ))}

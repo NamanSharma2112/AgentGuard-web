@@ -28,4 +28,5 @@ npm run preview
 | `src/components/Bento.tsx` | Animated bento grid of features |
 | `src/components/Terminal.tsx` | Typing terminal used in the usage section |
 | `src/components/Sections.tsx` | How it works, usage, rules, CI, limits and footer |
+| `src/components/Docs.tsx` | Docs page at `/docs/` (built from `docs/index.html`) |
 | `src/lib/content.ts` | Rule groups, file types and sample findings (taken from real `agentguard` output) |

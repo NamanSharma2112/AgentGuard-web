@@ -1,14 +1,12 @@
 export const REPO_URL = 'https://github.com/NamanSharma2112/AgentGuard'
-export const DOCS_URL = `${REPO_URL}/tree/main/docs`
 export const INSTALL_CMD = 'go install github.com/NamanSharma2112/AgentGuard/cmd/agentguard@latest'
 
 export const NAV = [
-  { href: '#features', label: 'features' },
-  { href: '#how', label: 'how' },
-  { href: '#usage', label: 'usage' },
-  { href: '#rules', label: 'rules' },
-  { href: '#ci', label: 'ci' },
-  { href: DOCS_URL, label: 'docs', external: true },
+  { href: '/#features', label: 'Features' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/#usage', label: 'Usage' },
+  { href: '/#rules', label: 'Rules' },
+  { href: '/docs/', label: 'Docs' },
 ] as const
 
 export const AGENT_FILES = [
