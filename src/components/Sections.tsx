@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
-import { AGENT_FILES, INSTALL_CMD, REPO_URL, RULE_GROUPS } from '../lib/content'
+import { AGENT_FILES, CLOUD_URL, INSTALL_CMD, REPO_URL, RULE_GROUPS } from '../lib/content'
 import { Bento } from './Bento'
 import { Terminal, type Line } from './Terminal'
 import { CopyButton, Eyebrow, GithubIcon, Logo, Reveal } from './ui'
@@ -442,6 +442,40 @@ export function CI() {
 
 /* ------------------------------------------------------------------ */
 
+export function Cloud() {
+  return (
+    <section id="cloud" className="container-page scroll-mt-24 pb-24 sm:pb-32">
+      <Reveal>
+        <div className="grid items-center gap-8 rounded-3xl border border-rule bg-card p-8 sm:p-12 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <Eyebrow>AgentGuard Cloud</Eyebrow>
+            <h2 className="mt-3 max-w-[18ch] text-[clamp(1.75rem,3.8vw,2.75rem)] leading-[1.04] font-bold tracking-[-0.04em] text-balance">
+              Want it running on your repositories for you<span className="text-accent">?</span>
+            </h2>
+            <p className="mt-4 max-w-[52ch] text-ink-2">
+              The CLI is free and runs anywhere. AgentGuard Cloud is the hosted version: continuous security scanning of AI agent
+              configuration in your GitHub repositories, without wiring it up yourself.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-3 lg:items-end">
+            <a
+              href={CLOUD_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="press inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-white hover:brightness-95"
+            >
+              Try AgentGuard Cloud <span aria-hidden>→</span>
+            </a>
+            <p className="text-xs text-ink-3">Opens in a new tab</p>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+
 export function Limits() {
   const items = [
     ['It can miss attacks.', 'Phrasings it has no pattern for, other languages, instructions split across files, or encodings it does not decode.'],
@@ -500,6 +534,14 @@ export function Footer() {
                 className="press inline-flex h-11 items-center gap-2 rounded-full border border-rule bg-card px-5 text-sm font-medium hover:border-rule-strong"
               >
                 Read the docs <span className="text-accent">→</span>
+              </a>
+              <a
+                href={CLOUD_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="press inline-flex h-11 items-center gap-2 rounded-full border border-rule bg-card px-5 text-sm font-medium hover:border-rule-strong"
+              >
+                AgentGuard Cloud <span className="text-accent">↗</span>
               </a>
             </div>
           </div>

@@ -1,4 +1,5 @@
 export const REPO_URL = 'https://github.com/NamanSharma2112/AgentGuard'
+export const CLOUD_URL = 'https://agentguard-web-ten.vercel.app/'
 export const INSTALL_CMD = 'go install github.com/NamanSharma2112/AgentGuard/cmd/agentguard@latest'
 
 export const NAV = [
@@ -6,6 +7,7 @@ export const NAV = [
   { href: '/#how', label: 'How it works' },
   { href: '/#usage', label: 'Usage' },
   { href: '/#rules', label: 'Rules' },
+  { href: '/#cloud', label: 'Cloud' },
   { href: '/docs/', label: 'Docs' },
 ] as const
 

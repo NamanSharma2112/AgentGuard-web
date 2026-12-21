@@ -1,6 +1,6 @@
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
-import { CI, Features, FileMarquee, Footer, HowItWorks, Limits, Rules, Usage } from './components/Sections'
+import { CI, Cloud, Features, FileMarquee, Footer, HowItWorks, Limits, Rules, Usage } from './components/Sections'
 
 export default function App() {
   return (
@@ -14,6 +14,7 @@ export default function App() {
         <Usage />
         <Rules />
         <CI />
+        <Cloud />
         <Limits />
       </main>
       <Footer />
